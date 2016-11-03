@@ -6,7 +6,13 @@ https://api.smdservers.net/CCWs_3.5/CallCenterWs.asmx?WSDL
 * Boolean values do not always convert properly. When passing in a boolean/bit value,
 use TRUE/FALSE (all caps).
 
-I have made couple of thing in this project make your life easier
+
+**Important** 
+
+Use [SoapUI](https://www.soapui.org/) to reveal all the methods and parameters of the API since some variable names are wrongly spelled or with different cases to the API doc. It's one of the best tool to do that!  
+
+
+I have made couple of things in this project to make your life easier.
 
 ### Sitelink Configuration Data
 
@@ -56,3 +62,16 @@ File path: `application/libraries/Sitelink.php`
 This is the heart of the project. All the API calls can be found in this Library so gonna explain one by one of each functions.
 
 Since the API returns are XML based, those are need to be converted to arrays. To do that, there is a small function called `xml2array` at line #19. One small thing you need to keep in mind. When there is a Boolean value this function returns as a string so you have to check as a string value.
+
+Also the `__construct` method has been initialized with some data as below,
+
+    public function __construct()
+    {
+        $this->CI =& get_instance(); - Assign the CodeIgniter object to a variable
+        $this->CI->config->load('sitelink'); - Load Sitelink configuration file
+        $this->client = new SoapClient($this->CI->config->item('sitelink_url')); - get the SoapClient object
+        $this->params = new stdClass(); - Initialized an empty stdClass object 
+        $this->params->sCorpCode = $this->CI->config->item('sitelink_corp_code'); - Set Corporate Code
+        $this->params->sCorpUserName = $this->CI->config->item('sitelink_corp_login'); - Set Corporate Username
+        $this->params->sCorpPassword = $this->CI->config->item('sitelink_corp_pass'); - Set Corporate Password
+    }

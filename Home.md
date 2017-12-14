@@ -4,6 +4,8 @@ SiteLink's self-storage software helps small and large self-storage operators ma
 
 ### SiteLink API integration Resources
 
-* [Introduction]()
-* [API Reference]()
-* [Release Notes]()
+* [Before you start](https://github.com/madurapa/sitelink-php/wiki/Before-you-start)
+* [Get list of Storage Locations](https://github.com/madurapa/sitelink-php/wiki/Get-list-of-Storage-Locations)
+* [Get list of Units Information by Location Code](https://github.com/madurapa/sitelink-php/wiki/Get-list-of-Units-Information-by-Location-Code)
+* [Get Site Information by Location Code](https://github.com/madurapa/sitelink-php/wiki/Get-Site-Information-by-Location-Code)
+* [Get Unit Information by Unit ID](https://github.com/madurapa/sitelink-php/wiki/Get-Unit-Information-by-Unit-ID)
